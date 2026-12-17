@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indigo Fish — High Tide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            abyss: '#040814',
+            midnight: '#091128',
+            indigoDeep: '#121d42',
+            cyanGlow: '#22d3ee',
+            aquaNeon: '#06b6d4',
+            violetPulse: '#818cf8',
+          },
+          boxShadow: {
+            'cyan-glow': 'none',
+            'cyan-strong': 'none',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040814;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    /* Crisp glass card without glow effects */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(18, 29, 66, 0.65), rgba(9, 17, 40, 0.85));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+    /* Subtle pulse for active sequencer step */
+    @keyframes stepPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .step-active {
+      animation: stepPulse 0.18s ease-out;
+    }
+    /* Highlight animation for music vocabulary spans */
+    .vocab-highlight {
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    .vocab-active {
+      background-color: rgba(34, 211, 238, 0.18);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyanGlow/30 selection:text-cyan-100">
+
+  <!-- Animated Bioluminescent Ocean Particle & Wave Background -->
+  <canvas id="oceanCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-abyss/75 backdrop-blur-md border-b border-slate-700/40">
+    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-cyanGlow to-indigo-500 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4 text-abyss" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold tracking-wider text-white text-lg">INDIGO FISH</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#presskit" data-kit-link="promo" class="hover:text-cyanGlow transition-colors">01 Promo</a>
+        <a href="#presskit" data-kit-link="venues" class="hover:text-cyanGlow transition-colors">02 Venues</a>
+        <a href="#presskit" data-kit-link="style" class="hover:text-cyanGlow transition-colors">03 Style</a>
+        <a href="#presskit" data-kit-link="contact" class="hover:text-cyanGlow transition-colors">04 Contact</a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="#presskit" data-kit-link="style" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cyanGlow/15 text-cyan-200 border border-cyanGlow/40 hover:bg-cyanGlow hover:text-abyss transition-all">
+          Our Song
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-5 pt-24 pb-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Featured Single Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card mb-8">
+          <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+          <span class="text-xs sm:text-sm font-medium tracking-wide text-cyan-200 uppercase">High Tide — Out Now</span>
+        </div>
+
+        <!-- Band Title -->
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-white mb-5">
+          INDIGO FISH
+        </h1>
+
+        <!-- Tagline -->
+        <p class="font-display text-lg sm:text-2xl text-cyan-300/90 tracking-[0.2em] uppercase mb-6">
+          New song
+        </p>
+
+        <p class="max-w-xl mx-auto text-slate-300/90 text-base sm:text-lg leading-relaxed">
+          Our E-A-D-C progression will have you hooked.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. PRESS KIT HUB: TABBED SECTIONS (01 PROMO - 04 CONTACT) -->
+    <section id="presskit" class="py-20 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-cyanGlow text-xs font-semibold uppercase tracking-[0.2em] mb-2">Interactive Press Kit</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3">Inside Indigo Fish</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+            Browse every section from our official press deck—styled in our deep-indigo live aesthetic.
+          </p>
+        </div>
+
+        <!-- Tab Navigation Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 p-2 rounded-2xl glass-card">
+          <button type="button" data-kit-tab="promo" class="kit-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyanGlow text-abyss">
+            01 Promo
+          </button>
+          <button type="button" data-kit-tab="venues" class="kit-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+            02 Venues
+          </button>
+          <button type="button" data-kit-tab="style" class="kit-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+            03 Style
+          </button>
+          <button type="button" data-kit-tab="contact" class="kit-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+            04 Contact
+          </button>
+        </div>
+
+        <!-- Tab 01: Promo Concept -->
+        <div id="kit-panel-promo" class="kit-panel glass-card rounded-3xl p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="rounded-2xl border border-dashed border-slate-600 bg-gradient-to-br from-[#3b0f24]/60 via-midnight/80 to-abyss/90 p-8 sm:p-10 text-center flex flex-col items-center justify-center min-h-[260px]">
+              <img src="fishind.jpg" alt="piccuh">
+            </div>
+            <div class="space-y-5">
+              <div>
+                <p class="text-cyanGlow text-xs font-semibold uppercase tracking-[0.2em] mb-1">01 • Artistic Concept</p>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Music Over Glamour</h3>
+              </div>
+              <p class="text-slate-200 text-base sm:text-lg leading-relaxed font-light">
+                We chose an unedited backdrop paired with everyday street clothes to strip away the glamour often seen in mainstream music. Our Willem Dafoe pose is a critique of traditional band promo photos. Altogether, this photo shows that our focus is on the music rather than trying to fit a mold given by mainstream media.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 02: Toronto Venues -->
+        <div id="kit-panel-venues" class="kit-panel hidden glass-card rounded-3xl p-6 sm:p-10">
+          <div class="mb-8">
+            <p class="text-cyanGlow text-xs font-semibold uppercase tracking-[0.2em] mb-1">02 • Live Circuit</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Toronto Venues</h3>
+            <p class="text-slate-400 text-sm sm:text-base">
+              Iconic independent Toronto stages.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="rounded-2xl p-6 bg-abyss/60 border border-slate-700/60 hover:border-slate-500 transition-all">
+              <div class="text-xs font-semibold uppercase tracking-widest text-cyanGlow mb-2">Venue 01</div>
+              <h4 class="font-display text-xl font-bold text-white mb-1">Lee's Palace</h4>
+              <p class="text-cyan-200/90 text-xs font-medium mb-3">529 Bloor St W, Toronto, ON</p>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Known for its colorful mural facade and vibrant live sound.
+              </p>
+            </div>
+            <div class="rounded-2xl p-6 bg-abyss/60 border border-slate-700/60 hover:border-slate-500 transition-all">
+              <div class="text-xs font-semibold uppercase tracking-widest text-cyanGlow mb-2">Venue 02</div>
+              <h4 class="font-display text-xl font-bold text-white mb-1">Underground</h4>
+              <p class="text-cyan-200/90 text-xs font-medium mb-3">1150 Queen St W, Toronto, ON</p>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Intimate, neon-lit stage atmosphere.
+              </p>
+            </div>
+            <div class="rounded-2xl p-6 bg-abyss/60 border border-slate-700/60 hover:border-slate-500 transition-all">
+              <div class="text-xs font-semibold uppercase tracking-widest text-cyanGlow mb-2">Venue 03</div>
+              <h4 class="font-display text-xl font-bold text-white mb-1">The Garrison</h4>
+              <p class="text-cyan-200/90 text-xs font-medium mb-3">1197 Dundas St W, Toronto, ON</p>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Staple Toronto indie room.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 03: Music Style Summary -->
+        <div id="kit-panel-style" class="kit-panel hidden glass-card rounded-3xl p-6 sm:p-10">
+          <div class="mb-6">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Our song</h3>
+          </div>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed font-light">
+            We play a high-energy jazz fusion driven by rhythmic contrast and layered harmonic movement. Our arrangement plays at a brisk 110BPM tempo, featuring a syncopated 16th-note reggae groove that then pivots into a lifting bridge section. Harmonically, we use bright major tones like the E-A-D-C progression in our track, with staccato triads in some sections to back it up.
+            For timbre, our song has a bright piano melody contrasting with the warm resonance of a bass.
+            The overall texture is homophonic with layers of piano melodies and bass.
+          </p>
+        </div>
+
+        <!-- Tab 04: Contact -->
+        <div id="kit-panel-contact" class="kit-panel hidden glass-card rounded-3xl p-6 sm:p-10">
+          <div class="max-w-xl mx-auto">
+            <p class="text-cyanGlow text-xs font-semibold uppercase tracking-[0.2em] mb-1">04 • Booking &amp; Socials</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-6">Contact Indigo Fish</h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-abyss/60 border border-slate-700/60">
+                <span class="text-slate-400 text-sm">Email</span>
+                <a href="mailto:IndigoFisH@yahoo.com" class="text-cyan-200 font-semibold hover:text-white transition-colors">IndigoFisH@yahoo.com</a>
+              </div>
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-abyss/60 border border-slate-700/60">
+                <span class="text-slate-400 text-sm">Instagram</span>
+                <span class="text-cyan-200 font-semibold">@indigofih</span>
+              </div>
+              <div class="flex items-center justify-between p-4 rounded-2xl bg-abyss/60 border border-slate-700/60">
+                <span class="text-slate-400 text-sm">Location</span>
+                <span class="text-white font-semibold">Toronto, ON, Canada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 py-10 px-5 text-center text-slate-500 text-sm">
+    <p class="font-display tracking-widest text-slate-300 uppercase mb-1">Indigo Fish</p>
+    <p>&copy; Blah blah disclaimer rights</p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // =========================================================================
+    // 1. Press Kit Hub Tabs (01 Promo - 04 Contact)
+    // =========================================================================
+    const kitTabs = document.querySelectorAll('.kit-tab');
+    const kitPanels = document.querySelectorAll('.kit-panel');
+    const kitLinks = document.querySelectorAll('[data-kit-link]');
+
+    function activateKitTab(target) {
+      kitTabs.forEach(t => {
+        if (t.dataset.kitTab === target) {
+          t.classList.add('bg-cyanGlow', 'text-abyss');
+          t.classList.remove('text-slate-300', 'hover:bg-white/5');
+        } else {
+          t.classList.remove('bg-cyanGlow', 'text-abyss');
+          t.classList.add('text-slate-300', 'hover:bg-white/5');
+        }
+      });
+      kitPanels.forEach(panel => {
+        if (panel.id === `kit-panel-${target}`) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    kitTabs.forEach(tab => {
+      tab.addEventListener('click', () => activateKitTab(tab.dataset.kitTab));
+    });
+    kitLinks.forEach(link => {
+      link.addEventListener('click', () => activateKitTab(link.dataset.kitLink));
+    });
+
+    // =========================================================================
+    // 2. Animated Bioluminescent Ocean Particle & Wave Background
+    // =========================================================================
+    const canvas = document.getElementById('oceanCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let waveOffset = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor(window.innerWidth / 18), 75);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.1,
+          alpha: Math.random() * 0.55 + 0.15,
+          hue: Math.random() > 0.35 ? 188 : 230
+        });
+      }
+    }
+
+    function animateOcean() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      waveOffset += 0.008;
+      for (let w = 0; w < 2; w++) {
+        ctx.beginPath();
+        const baseY = canvas.height * (0.68 + w * 0.12);
+        ctx.moveTo(0, canvas.height);
+        for (let x = 0; x <= canvas.width; x += 24) {
+          const y = baseY + Math.sin(x * 0.003 + waveOffset + w * 1.8) * 28;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.closePath();
+        ctx.fillStyle = w === 0 ? 'rgba(18, 29, 66, 0.28)' : 'rgba(6, 182, 212, 0.05)';
+        ctx.fill();
+      }
+
+      for (let p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 70%, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateOcean);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      animateOcean();
+    });
+  </script>
+</body>
+</html>
